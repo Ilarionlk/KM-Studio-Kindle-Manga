@@ -4,7 +4,7 @@
 
 **Free manga and comic converter for Kindle & other e-readers**
 
-KM Studio is a free, closed-source desktop app for preparing manga and comics for Kindle and other e-readers. The native macOS and Windows apps use the custom MangaCore conversion engine to turn supported books and comic archives into files ready to transfer to a reader. Current version: **1.0.1 (build 38)** — [release notes](https://github.com/Ilarionlk/KM-Studio-Kindle-Manga/releases/tag/v1.0.1).
+KM Studio is a free, closed-source desktop app for preparing manga and comics for Kindle and other e-readers. The native macOS and Windows apps use the custom MangaCore conversion engine to turn supported books and comic archives into files ready to transfer to a reader. Current version: **1.1.0 (build 38)** — [release notes](https://github.com/Ilarionlk/KM-Studio-Kindle-Manga/releases/tag/v1.1.0).
 
 [Download](#download) · [Screenshots](#screenshots) · [Formats](#supported-formats) · [Installation](#installation) · [Updates](#application-updates) · [Support](#support-the-project)
 
@@ -14,9 +14,9 @@ Official downloads, release notes and SHA-256 checksums are hosted on [GitHub Re
 
 | Platform | Processor | Download | Size | Minimum OS | Type |
 | --- | --- | --- | --- | --- | --- |
-| macOS | Apple Silicon & Intel | [KM-Studio-1.0.1-macOS-Universal.dmg](https://github.com/Ilarionlk/KM-Studio-Kindle-Manga/releases/download/v1.0.1/KM-Studio-1.0.1-macOS-Universal.dmg) | 10 415 258 B (9.9 MiB) | macOS 15.1 | Universal DMG (app + MTP helper) |
-| Windows | Intel & AMD (x64) | [KM-Studio-1.0.1-Windows-x64.zip](https://github.com/Ilarionlk/KM-Studio-Kindle-Manga/releases/download/v1.0.1/KM-Studio-1.0.1-Windows-x64.zip) | 78 080 585 B (74.5 MiB) | Windows 11 24H2 | Portable ZIP, self-contained |
-| Windows | ARM64 / Snapdragon | [KM-Studio-1.0.1-Windows-ARM64.zip](https://github.com/Ilarionlk/KM-Studio-Kindle-Manga/releases/download/v1.0.1/KM-Studio-1.0.1-Windows-ARM64.zip) | 75 312 150 B (71.8 MiB) | Windows 11 24H2 | Portable ZIP, self-contained |
+| macOS | Apple Silicon & Intel | [KM-Studio-1.1.0-macOS-Universal.dmg](https://github.com/Ilarionlk/KM-Studio-Kindle-Manga/releases/download/v1.1.0/KM-Studio-1.1.0-macOS-Universal.dmg) | 9 963 917 B (9.5 MiB) | macOS 15.1 | Universal DMG (app + MTP helper) |
+| Windows | Intel & AMD (x64) | [KM-Studio-1.1.0-Windows-x64.zip](https://github.com/Ilarionlk/KM-Studio-Kindle-Manga/releases/download/v1.1.0/KM-Studio-1.1.0-Windows-x64.zip) | 80 396 326 B (76.7 MiB) | Windows 11 24H2 | Portable ZIP, self-contained |
+| Windows | ARM64 / Snapdragon | [KM-Studio-1.1.0-Windows-ARM64.zip](https://github.com/Ilarionlk/KM-Studio-Kindle-Manga/releases/download/v1.1.0/KM-Studio-1.1.0-Windows-ARM64.zip) | 77 643 501 B (74.1 MiB) | Windows 11 24H2 | Portable ZIP, self-contained |
 
 Windows builds are **self-contained**: the .NET runtime, the native engine, the Swift runtime,
 PDFium and the VC++ runtime ship inside the archive, so no separate .NET installation is needed
@@ -101,11 +101,11 @@ KM Studio checks a signed update feed for newer versions and selects the matchin
 
 `https://raw.githubusercontent.com/Ilarionlk/KM-Studio-Kindle-Manga/main/releases.json`
 
-Every feed payload is verified with an Ed25519 signature against a public key pinned into the app, and the artifact SHA-256 is checked before an update is offered. A missing feed or a failed verification is reported as an error, never as "up to date". Automatic checks are throttled to once per 24 hours and can be disabled. Install downloaded updates manually.
+Every feed payload is verified with an Ed25519 signature against a public key pinned into the app, and the artifact SHA-256 is checked before an update is offered. A missing feed or a failed verification is reported as an error, never as "up to date". Automatic checks are throttled to once per 24 hours and can be disabled. Updates can be downloaded and installed from inside the app: the update window shows progress, checks the downloaded file's SHA-256 against the signed feed, replaces the app, and restarts it. If an install fails, the window says so and offers a manual download. The in-app install was exercised in automated tests; a live update from one installed version to the next has not yet been run against the published feed.
 
 ## Known limitations
 
-- No Developer ID notarization (macOS) and no Authenticode signature (Windows) in 1.0.1; first-launch approval is required (see INSTALL.md).
+- No Developer ID notarization (macOS) and no Authenticode signature (Windows) in 1.1.0; first-launch approval is required (see INSTALL.md).
 - Native Intel Mac and native x64 Windows runs are not yet hardware-verified; Windows Kindle transfer QA is pending (test-environment USB limitation). macOS MTP transfer is verified with a real Kindle.
 - Windows display scaling above 100% was not exercised in the test VM.
 - DRM-protected and complex reflowable-text books are unsupported by design.
