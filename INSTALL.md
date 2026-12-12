@@ -1,9 +1,9 @@
-# Installing KM Studio 1.1.1
+# Installing KM Studio 1.1.2
 
 ## macOS (Universal: Apple Silicon and Intel)
 
-1. Download `KM-Studio-1.1.1-macOS-Universal.dmg` from the [v1.1.1 release](https://github.com/Ilarionlk/KM-Studio-Kindle-Manga/releases/tag/v1.1.1).
-2. Verify the checksum: `shasum -a 256 KM-Studio-1.1.1-macOS-Universal.dmg` and compare with `SHA256SUMS.txt` on the release page.
+1. Download `KM-Studio-1.1.2-macOS-Universal.dmg` from the [v1.1.2 release](https://github.com/Ilarionlk/KM-Studio-Kindle-Manga/releases/tag/v1.1.2).
+2. Verify the checksum: `shasum -a 256 KM-Studio-1.1.2-macOS-Universal.dmg` and compare with `SHA256SUMS.txt` on the release page.
 3. Open the DMG and drag **KM Studio.app** into `/Applications`. If an older KM Studio (or Kindle Manga) is installed, replace it; user settings and libraries are preserved (they live outside the bundle, in `~/Library/Application Support` / `UserDefaults` for the same bundle identifier).
 4. First launch: the release candidate is **ad-hoc signed, not notarized**. macOS Gatekeeper may say the app cannot be opened. Approve it explicitly:
    - right-click (Control-click) the app → **Open** → **Open** in the dialog; or
@@ -15,8 +15,8 @@ Updates: the app checks the signed feed `https://raw.githubusercontent.com/Ilari
 
 ## Windows (x64 or ARM64 portable)
 
-1. Download `KM-Studio-1.1.1-Windows-x64.zip` (Intel/AMD PCs) or `KM-Studio-1.1.1-Windows-ARM64.zip` (ARM64 PCs, e.g. Snapdragon laptops).
-2. Verify: `certutil -hashfile KM-Studio-1.1.1-Windows-x64.zip SHA256` (or `Get-FileHash`) and compare with `SHA256SUMS.txt`.
+1. Download `KM-Studio-1.1.2-Windows-x64.zip` (Intel/AMD PCs) or `KM-Studio-1.1.2-Windows-ARM64.zip` (ARM64 PCs, e.g. Snapdragon laptops).
+2. Verify: `certutil -hashfile KM-Studio-1.1.2-Windows-x64.zip SHA256` (or `Get-FileHash`) and compare with `SHA256SUMS.txt`.
 3. Extract the zip to a permanent folder, e.g. `C:\Apps\KM Studio`. Keep the folder contents together — the app is self-contained (.NET runtime, engine DLL, Swift runtime, PDFium and VC++ runtime files are app-local; no installer, no VC++ redist, no registry changes).
 4. Run `KMStudio.exe` (or `Launch.bat`). Windows SmartScreen may warn about an unrecognized publisher because the release candidate is unsigned: choose **More info → Run** only if you downloaded from the official release page and verified the checksum.
 5. Requires Windows 11 24H2 or later (x64 or ARM64). Verified on Windows 11 ARM64 25H2; native x64 hardware run is pending (the x64 build passed architecture gates and an emulated launch).
