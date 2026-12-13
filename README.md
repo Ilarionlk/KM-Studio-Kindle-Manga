@@ -101,7 +101,7 @@ KM Studio checks a signed update feed for newer versions and selects the matchin
 
 `https://raw.githubusercontent.com/Ilarionlk/KM-Studio-Kindle-Manga/main/releases.json`
 
-Every feed payload is verified with an Ed25519 signature against a public key pinned into the app, and the artifact SHA-256 is checked before an update is offered. A missing feed or a failed verification is reported as an error, never as "up to date". Automatic checks are throttled to once per 24 hours and can be disabled. Updates can be downloaded and installed from inside the app: the update window shows progress, checks the downloaded file's SHA-256 against the signed feed, replaces the app, and restarts it. If an install fails, the window says so and offers a manual download. The in-app install was exercised in automated tests; a live update from one installed version to the next has not yet been run against the published feed.
+Every feed payload is verified with an Ed25519 signature against a public key pinned into the app, and the artifact SHA-256 is checked before an update is offered. A missing feed or a failed verification is reported as an error, never as "up to date". Automatic checks are throttled to once per 24 hours and can be disabled. Updates can be downloaded and installed from inside the app: the update window shows progress, checks the downloaded file's SHA-256 against the signed feed, replaces the app, and restarts it. If an install fails, the window says so and offers a manual download. The in-app update from the official 1.1.2 (build 41) to 1.1.3 (build 42) was checked live through the published feed on macOS and on Windows ARM64, with settings preserved; conversion after the update was checked on both platforms.
 
 ## Known limitations
 
